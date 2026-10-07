@@ -177,7 +177,8 @@ class LLMInsightGenerator:
         from groq import Groq
         key = api_key or os.environ.get("GROQ_API_KEY")
         self.client = Groq(api_key=key)
-        self.model = "llama-3.1-8b-instant"  # fast, free, capable
+        # Override with GROQ_MODEL if Groq retires this model again
+        self.model = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
 
     def _call_groq(self, prompt):
         try:
